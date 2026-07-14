@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { categories, workVideos, type Category } from "@/lib/data";
+import { categories, workVideos, portfolioDisclaimer, type Category } from "@/lib/data";
 import LazyVideo from "./LazyVideo";
 import Reveal from "./Reveal";
 
@@ -43,7 +43,23 @@ export default function WorkGallery() {
         ))}
       </div>
 
-      <motion.div layout className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-border bg-surface/60 px-4 py-3 text-xs leading-relaxed text-ink-muted">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          className="mt-0.5 shrink-0 text-accent"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v.01M12 11v5" strokeLinecap="round" />
+        </svg>
+        <span>{portfolioDisclaimer}</span>
+      </div>
+
+      <motion.div layout className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {filtered.map((video) => (
           <motion.div
             layout

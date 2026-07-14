@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import TrustMarquee from "@/components/TrustMarquee";
 import WorkGallery from "@/components/WorkGallery";
 import Projects from "@/components/Projects";
+import Results from "@/components/Results";
 import Bio from "@/components/Bio";
 import Writing from "@/components/Writing";
 import Contact from "@/components/Contact";
@@ -17,6 +18,7 @@ export default function Home() {
         <TrustMarquee />
         <WorkGallery />
         <Projects />
+        <Results />
         <Bio />
         <Writing />
         <Contact />

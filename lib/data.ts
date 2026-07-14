@@ -5,6 +5,7 @@ export type Category =
   | "Footwear"
   | "Beverage"
   | "Travel"
+  | "Food"
   | "Process";
 
 export type WorkVideo = {
@@ -23,12 +24,14 @@ export const workVideos: WorkVideo[] = [
   { slug: "olaplex-no3", brand: "Olaplex No.3", category: "Beauty", src: "/videos/olaplex-no3.mp4", poster: "/posters/olaplex-no3.jpg" },
   { slug: "ysl-jason", brand: "Yves Saint Laurent", category: "Beauty", src: "/videos/ysl-jason.mp4", poster: "/posters/ysl-jason.jpg" },
   { slug: "ysl-y", brand: "YSL Y", category: "Beauty", src: "/videos/ysl-y.mp4", poster: "/posters/ysl-y.jpg" },
+  { slug: "dyson-airwrap", brand: "Dyson Airwrap", category: "Beauty", src: "/videos/dyson-airwrap.mp4", poster: "/posters/dyson-airwrap.jpg" },
   { slug: "hexclad", brand: "HexClad", category: "Home", src: "/videos/hexclad.mp4", poster: "/posters/hexclad.jpg" },
   { slug: "method", brand: "Method", category: "Home", src: "/videos/method.mp4", poster: "/posters/method.jpg" },
   { slug: "barkbright", brand: "Bark Bright", category: "Home", src: "/videos/barkbright.mp4", poster: "/posters/barkbright.jpg" },
   { slug: "newbalance-990", brand: "New Balance 990", category: "Footwear", src: "/videos/newbalance-990.mp4", poster: "/posters/newbalance-990.jpg" },
   { slug: "olipop", brand: "Olipop", category: "Beverage", src: "/videos/olipop.mp4", poster: "/posters/olipop.jpg" },
   { slug: "airbnb", brand: "Airbnb", category: "Travel", src: "/videos/airbnb.mp4", poster: "/posters/airbnb.jpg" },
+  { slug: "doordash", brand: "DoorDash", category: "Food", src: "/videos/doordash.mp4", poster: "/posters/doordash.jpg" },
   { slug: "workflow-experiments", brand: "Pipeline experiment", category: "Process", src: "/videos/workflow-experiments.mp4", poster: "/posters/workflow-experiments.jpg" },
 ];
 
@@ -39,8 +42,12 @@ export const categories: Category[] = [
   "Footwear",
   "Beverage",
   "Travel",
+  "Food",
   "Process",
 ];
+
+export const portfolioDisclaimer =
+  "All videos above are speculative demo work created to showcase the production pipeline — not affiliated with, sponsored by, or endorsed by the brands shown.";
 
 export type Project = {
   index: string;
@@ -77,6 +84,22 @@ export const projects: Project[] = [
   },
 ];
 
+export type CaseStudy = {
+  client: string;
+  result: string;
+  detail: string;
+};
+
+// Empty until a first real client result exists — see Results section empty state.
+export const caseStudies: CaseStudy[] = [];
+
+export const pricing = {
+  startingAt: "$XXX/mo",
+  note: "Final pricing depends on video volume and hook-variant count — exact figures confirmed on a call.",
+};
+
+export const calendarUrl = "https://cal.com/matthewdao";
+
 export type WritingPost = {
   title: string;
   tag: string;
@@ -92,6 +115,7 @@ export const writingPosts: WritingPost[] = [
 export const navLinks = [
   { label: "Work", href: "#work" },
   { label: "Projects", href: "#projects" },
+  { label: "Results", href: "#results" },
   { label: "Bio", href: "#bio" },
   { label: "Writing", href: "#writing" },
   { label: "Contact", href: "#contact" },

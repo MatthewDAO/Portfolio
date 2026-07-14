@@ -4,6 +4,7 @@ const bullets = [
   { text: "Generate and edit native-feeling AI UGC variants." },
   { text: "Test hooks systematically, then iterate from signal." },
   { text: "Optimise the page the ad is sending people to." },
+  { text: "Every AI UGC piece is disclosed as such and checked against platform ad policy before it ships." },
 ];
 
 export default function Bio() {
@@ -25,6 +26,12 @@ export default function Bio() {
             My work sits between performance creative, AI production, and web execution. I
             help brands move from single creative bets to a testing cadence: hooks, angles,
             edits, pages, and learnings that compound over time.
+          </p>
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink-muted">
+            Running Arcads yourself gets you raw output. What you&rsquo;re paying an agency
+            for is the discipline around it — the hook variants that actually get compared
+            head-to-head, the judgment on which angle fits your brand, and the landing page
+            the traffic lands on. Same tools, different rigor.
           </p>
         </div>
 

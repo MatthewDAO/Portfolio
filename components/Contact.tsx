@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import { calendarUrl, pricing } from "@/lib/data";
 
 export default function Contact() {
   return (
@@ -13,9 +14,25 @@ export default function Contact() {
             Available for AI UGC ad production, Meta creative testing systems, and Shopify
             landing page optimisation.
           </p>
+          <p className="mt-4 max-w-md text-sm text-ink-muted">
+            Packages start at <span className="text-ink">{pricing.startingAt}</span>.{" "}
+            <span className="text-ink-faint">{pricing.note}</span>
+          </p>
         </div>
 
         <div className="space-y-3">
+          <a
+            href={calendarUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-between rounded-xl bg-ink px-5 py-4 text-sm font-medium text-bg transition-colors hover:bg-accent"
+          >
+            Book a 15-min call
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <rect x="3" y="4" width="18" height="17" rx="2" />
+              <path d="M3 9h18M8 2v4M16 2v4" strokeLinecap="round" />
+            </svg>
+          </a>
           <a
             href="mailto:matthewdao22@gmail.com"
             className="flex items-center justify-between rounded-xl border border-border bg-surface px-5 py-4 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
