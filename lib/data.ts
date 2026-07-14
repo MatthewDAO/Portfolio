@@ -8,6 +8,20 @@ export type Category =
   | "Food"
   | "Process";
 
+// Muted, desaturated per-category accents — categorical color-coding kept
+// tasteful for a near-black system rather than the neon-saturated version
+// this pattern usually takes (e.g. Leonardo.ai's tag palette).
+export const categoryColors: Record<Category, string> = {
+  Wellness: "#8FAF8A",
+  Beauty: "#C98FA0",
+  Home: "#C9A26B",
+  Footwear: "#7FA9AD",
+  Beverage: "#C97B63",
+  Travel: "#A398C9",
+  Food: "#C9A94A",
+  Process: "#8A8A8A",
+};
+
 export type WorkVideo = {
   slug: string;
   brand: string;
