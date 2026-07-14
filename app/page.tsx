@@ -1,6 +1,5 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import PinnedIntro from "@/components/PinnedIntro";
 import TrustMarquee from "@/components/TrustMarquee";
 import WorkGallery from "@/components/WorkGallery";
 import Projects from "@/components/Projects";
@@ -16,7 +15,6 @@ export default function Home() {
       <Nav />
       <main className="flex-1">
         <Hero />
-        <PinnedIntro />
         <TrustMarquee />
         <WorkGallery />
         <Projects />
