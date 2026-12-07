@@ -28,6 +28,10 @@ Rules the build enforces: frontmatter must match `lib/schema.ts`, and every vent
 
 All colours live as CSS variables in `app/globals.css` (light on `:root`, dark on `.dark`) and are exposed to Tailwind as `bg-bg`, `text-ink`, `text-body`, `text-muted`, `bg-card`, `text-link`, `text-win`, `text-lesson`, `text-failure`, `bg-hl` and so on. Motion utilities: `rise`, `lift`, `hl`, `card`, `card-shadow`. All motion turns off under `prefers-reduced-motion`.
 
+## Contact form
+
+`/contact` posts through a server action to [Resend](https://resend.com). Copy `.env.example` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in Vercel. Your email address lives only in that environment variable, so it never appears in the page. Until both are set, the form shows a friendly "not connected yet" message.
+
 ## Deploy
 
 Import the repo in Vercel (framework preset Next.js, no build settings to change). Set `NEXT_PUBLIC_SITE_URL` to the final domain once you have one; until then the Vercel production URL is used for canonical links, the sitemap and RSS.
