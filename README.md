@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# matthew / notebook
 
-## Getting Started
+Personal site and public progress log. Next.js (App Router) + Tailwind v4 + MDX, deployed on Vercel.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # also checks every content link
+npm run lint && npm run typecheck
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding content (no component changes needed)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Log entry | Copy `content/log/_TEMPLATE.mdx` to `content/log/YYYY-MM-DD-short-title.mdx`, fill in the frontmatter, remove `draft: true` |
+| Venture page | `content/work/<slug>.mdx` |
+| Now page | `content/now.json` |
+| Skills and their evidence | `content/skills.json` (each skill points at a log entry or venture) |
+| About timeline | `content/timeline.json` |
+| Site name, description, socials | `content/site.json` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Rules the build enforces: frontmatter must match `lib/schema.ts`, and every venture, skill or evidence link must exist. Entries with `placeholder: true` show a "sample" badge and are left out of the sitemap and RSS. `draft: true` hides an entry in production.
 
-## Learn More
+## Design tokens
 
-To learn more about Next.js, take a look at the following resources:
+All colours live as CSS variables in `app/globals.css` (light on `:root`, dark on `.dark`) and are exposed to Tailwind as `bg-bg`, `text-ink`, `text-body`, `text-muted`, `bg-card`, `text-link`, `text-win`, `text-lesson`, `text-failure`, `bg-hl` and so on. Motion utilities: `rise`, `lift`, `hl`, `card`, `card-shadow`. All motion turns off under `prefers-reduced-motion`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact form
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`/contact` posts through a server action to [Resend](https://resend.com). Copy `.env.example` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in Vercel. Your email address lives only in that environment variable, so it never appears in the page. Until both are set, the form shows a friendly "not connected yet" message.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the repo in Vercel (framework preset Next.js, no build settings to change). Set `NEXT_PUBLIC_SITE_URL` to the final domain once you have one; until then the Vercel production URL is used for canonical links, the sitemap and RSS.

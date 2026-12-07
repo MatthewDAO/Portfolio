@@ -1,56 +1,180 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-bg: #0a0a0a;
-  --color-surface: #131313;
-  --color-surface-2: #161616;
-  --color-border: #232323;
-  --color-ink: #f2f0ea;
-  --color-ink-muted: #9a9a9a;
-  --color-ink-faint: #6b6b6b;
-  --color-accent: #7c97b8;
-  --color-accent-dim: #7c97b899;
+/* Class based dark mode, toggled by next-themes on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
+/* ---------- Design tokens: Lab notebook ---------- */
+:root {
+  --bg: #f7f6f1;
+  --grid: #e6e4da;
+  --card: #ffffff;
+  --ink: #1b1b1f;
+  --muted: #55555e;
+  --body: #3a3a42;
+  --dash: #9a988c;
+  --link: #2340c8;
+  --win: #1f7a3a;
+  --lesson: #8a5a00;
+  --failure: #b4232a;
+  --launch: #2340c8;
+  --inv: #f7f6f1;
+  /* Highlighter stays the same in both themes, text on it stays dark. */
+  --hl: #ffe45c;
+  --hl-ink: #1b1b1f;
+  --radius: 6px;
+  --shadow-offset: 6px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.dark {
+  --bg: #121315;
+  --grid: #1d1f22;
+  --card: #1a1c1f;
+  --ink: #eceae3;
+  --muted: #a3a29a;
+  --body: #c9c7bf;
+  --dash: #4a4c50;
+  --link: #9db0ff;
+  --win: #7bd88f;
+  --lesson: #f2c46c;
+  --failure: #ff8a80;
+  --launch: #9db0ff;
+  --inv: #121315;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-grid: var(--grid);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-body: var(--body);
+  --color-dash: var(--dash);
+  --color-link: var(--link);
+  --color-win: var(--win);
+  --color-lesson: var(--lesson);
+  --color-failure: var(--failure);
+  --color-launch: var(--launch);
+  --color-inv: var(--inv);
+  --color-hl: var(--hl);
+  --color-hl-ink: var(--hl-ink);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-inter-tight), var(--font-plex-sans), system-ui, sans-serif;
+  --radius-card: var(--radius);
+}
+
+/* ---------- Base ---------- */
 html {
-  scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-}
-
-.font-display {
-  font-family: var(--font-display), Georgia, serif;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--hl);
+  color: var(--hl-ink);
 }
 
-/* Hairline divider used between sections */
-.divider {
-  border-top: 1px solid var(--color-border);
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
 }
 
-/* Marquee animation for the trust strip */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+/* 0.35s fade between themes. Only enabled after first paint (see ThemeProvider). */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.25s ease !important;
+}
+
+/* ---------- Motion ---------- */
+@utility hl {
+  background-image: linear-gradient(var(--hl), var(--hl));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  color: var(--hl-ink);
+  padding: 0 0.25em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: sweep 0.9s 0.4s var(--ease-out) forwards;
+}
+
+@utility rise {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rise 0.6s var(--ease-out) forwards;
+}
+
+@utility lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  &:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ink);
   }
+}
+
+@utility card {
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+@utility card-shadow {
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
+}
+
+@keyframes sweep {
   to {
-    transform: translateX(-50%);
+    background-size: 100% 100%;
   }
 }
 
-.animate-marquee {
-  animation: marquee 32s linear infinite;
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.pause-on-hover:hover .animate-marquee {
-  animation-play-state: paused;
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+  .hl {
+    background-size: 100% 100%;
+  }
+  .lift:hover {
+    transform: none;
+  }
 }

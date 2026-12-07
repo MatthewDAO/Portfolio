@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-07",
+  "placeholder": true,
+  "focus": [
+    { "title": "[Focus one, e.g. first agency clients]", "venture": "nexus-media" },
+    { "title": "[Focus two, e.g. Breeva regulatory work]", "venture": "breeva" },
+    { "title": "[Focus three, e.g. what I'm learning]" }
+  ],
+  "learning": ["[Something I'm learning this month]"],
+  "notDoing": []
+}

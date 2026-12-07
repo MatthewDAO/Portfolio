@@ -1,0 +1,90 @@
+[
+  {
+    "id": "creative-testing",
+    "name": "Creative testing for Meta ads",
+    "group": "Marketing",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "nexus-media"
+      }
+    ]
+  },
+  {
+    "id": "ai-ugc",
+    "name": "AI UGC video production",
+    "group": "Marketing",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "nexus-media"
+      }
+    ]
+  },
+  {
+    "id": "shopify",
+    "name": "Shopify builds",
+    "group": "Build",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "freelance-web"
+      }
+    ]
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js and React",
+    "group": "Build",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "freelance-web"
+      }
+    ]
+  },
+  {
+    "id": "n8n",
+    "name": "n8n workflows",
+    "group": "Automation",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "automation-stack"
+      }
+    ]
+  },
+  {
+    "id": "self-hosting",
+    "name": "Self hosting on Oracle Cloud",
+    "group": "Automation",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "automation-stack"
+      }
+    ]
+  },
+  {
+    "id": "sourcing",
+    "name": "Supplier sourcing",
+    "group": "Business",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "breeva"
+      }
+    ]
+  },
+  {
+    "id": "regulatory",
+    "name": "Trademarks and product regulation",
+    "group": "Business",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "breeva"
+      }
+    ]
+  }
+]

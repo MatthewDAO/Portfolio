@@ -1,0 +1,8 @@
+[
+  { "when": "[Year]", "title": "[Retail and sales roles]", "detail": "[What it taught me]", "placeholder": true },
+  { "when": "2023", "title": "Started Information Systems at UNSW" },
+  { "when": "[Year]", "title": "[Consulting internship]", "detail": "[One line on what I did]", "placeholder": true },
+  { "when": "[Year]", "title": "[Started freelance Shopify and Next.js work]", "placeholder": true },
+  { "when": "2025", "title": "Graduated from UNSW" },
+  { "when": "[Year]", "title": "[Started Nexus Media]", "placeholder": true }
+]
