@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/format";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const pages = ["", "/log", "/work"].map((p) => ({ url: `${base}${p}` }));
+  const pages = ["", "/log", "/work", "/now", "/skills", "/about", "/contact"].map((p) => ({ url: `${base}${p}` }));
   const log = getLogEntries()
     .filter((e) => !e.placeholder)
     .map((e) => ({ url: `${base}/log/${e.slug}`, lastModified: e.date }));

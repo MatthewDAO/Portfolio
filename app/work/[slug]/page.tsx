@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntryCard } from "@/components/EntryCard";
 import { entriesForVenture, getVenture, getVentures } from "@/lib/content";
@@ -29,8 +30,26 @@ export default async function VenturePage({ params }: PageProps<"/work/[slug]">)
           <span>{v.role}</span><span>since {v.started}</span><span>{v.status}</span>
           {v.placeholder && <PlaceholderBadge />}
         </p>
-        <h1 className="m-0 text-5xl font-bold tracking-tight">{v.title}</h1>
-        <p className="m-0 max-w-2xl text-lg text-body">{v.tagline}</p>
+        {v.featured ? (
+          // Founder polish: bigger display type and a clear call to action
+          <>
+            <h1 className="font-display m-0 text-5xl leading-[0.98] font-bold tracking-[-0.035em] sm:text-7xl">{v.title}</h1>
+            <p className="m-0 max-w-2xl text-xl leading-relaxed text-body">{v.tagline}</p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact?topic=agency" className="rounded-full bg-link px-7 py-4 font-semibold text-white transition-transform hover:-translate-y-0.5 dark:text-[#121315]">
+                Work with {v.title}
+              </Link>
+              <Link href="/log" className="rounded-full border-[1.5px] border-ink px-7 py-3.5 font-semibold transition-transform hover:-translate-y-0.5">
+                Read the log
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <h1 className="m-0 text-5xl font-bold tracking-tight">{v.title}</h1>
+            <p className="m-0 max-w-2xl text-lg text-body">{v.tagline}</p>
+          </>
+        )}
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
           {v.tools.map((t) => (
             <li key={t} className="rounded-full border border-ink px-3 py-1 font-mono text-xs">{t}</li>
