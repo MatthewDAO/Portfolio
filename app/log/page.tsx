@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LogFilters } from "@/components/LogFilters";
 import { getLogEntries, getVentures } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/log" },
   title: "Log",
   description: "Dated wins, lessons, launches and failures, written as they happen.",
 };

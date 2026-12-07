@@ -19,7 +19,7 @@ export function SiteHeader() {
         </Link>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="text-link hover:underline">
+            <Link key={n.href} href={n.href} className="inline-block py-2 text-link hover:underline">
               {n.label}
             </Link>
           ))}

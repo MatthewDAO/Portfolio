@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLogEntries, getLogEntry, getVenture, skillById } from "@/lib/content";
+import { getLogEntries, getLogEntry, getVenture, site, skillById } from "@/lib/content";
 import { PlaceholderBadge, TypeTag } from "@/components/TypeTag";
-import { formatDot } from "@/lib/format";
+import { formatDot, siteUrl } from "@/lib/format";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamicParams = false;
 
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/log/[slug]">): Pr
   return {
     title: entry.title,
     description: entry.lesson,
-    openGraph: { type: "article", publishedTime: entry.date },
+    alternates: { canonical: `/log/${slug}` },
+    openGraph: { type: "article", publishedTime: entry.date, url: `/log/${slug}` },
     robots: entry.placeholder ? { index: false } : undefined,
   };
 }
@@ -34,6 +36,19 @@ export default async function EntryPage({ params }: PageProps<"/log/[slug]">) {
 
   return (
     <article className="flex flex-col gap-10 pt-6">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: entry.title,
+          description: entry.lesson,
+          datePublished: entry.date,
+          url: `${siteUrl()}/log/${entry.slug}`,
+          image: `${siteUrl()}/log/${entry.slug}/opengraph-image`,
+          author: { "@type": "Person", name: site.name, url: siteUrl() },
+          keywords: [entry.type, ...entry.skills],
+        }}
+      />
       <header className="rise flex flex-col gap-4">
         <p className="m-0 flex flex-wrap gap-3 font-mono text-sm text-muted">
           <time dateTime={entry.date}>{formatDot(entry.date)}</time>
