@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLogEntries, getVenture, skills } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Skills", description: "Every skill links to the work that proves it." };
+export const metadata: Metadata = { alternates: { canonical: "/skills" }, title: "Skills", description: "Every skill links to the work that proves it." };
 
 const groups = ["Marketing", "Build", "Automation", "Business"] as const;
 

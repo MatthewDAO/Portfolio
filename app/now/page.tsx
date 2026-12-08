@@ -4,7 +4,12 @@ import { getVenture, now } from "@/lib/content";
 import { monthLabel } from "@/lib/format";
 import { PlaceholderBadge } from "@/components/TypeTag";
 
-export const metadata: Metadata = { title: "Now", description: "What I'm focused on this month." };
+export const metadata: Metadata = {
+  title: "Now",
+  description: "What I'm focused on this month.",
+  alternates: { canonical: "/now" },
+  robots: now.placeholder ? { index: false } : undefined,
+};
 
 export default function NowPage() {
   return (

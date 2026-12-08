@@ -13,7 +13,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const v = getVenture((await params).slug);
-  return v ? { title: v.title, description: v.tagline } : {};
+  if (!v) return {};
+  return {
+    title: v.title,
+    description: v.tagline,
+    alternates: { canonical: `/work/${v.slug}` },
+    // Pages still holding sample copy stay out of search until filled in.
+    robots: v.placeholder ? { index: false } : undefined,
+  };
 }
 
 export default async function VenturePage({ params }: PageProps<"/work/[slug]">) {

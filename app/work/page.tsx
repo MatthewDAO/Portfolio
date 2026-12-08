@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getVentures } from "@/lib/content";
 import { PlaceholderBadge } from "@/components/TypeTag";
 
-export const metadata: Metadata = { title: "Work", description: "What I'm building and what each project has taught me." };
+export const metadata: Metadata = { alternates: { canonical: "/work" }, title: "Work", description: "What I'm building and what each project has taught me." };
 
 export default function WorkPage() {
   return (

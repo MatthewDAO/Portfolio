@@ -3,7 +3,7 @@ import Link from "next/link";
 import { timeline } from "@/lib/content";
 import { PlaceholderBadge } from "@/components/TypeTag";
 
-export const metadata: Metadata = { title: "About", description: "Where I started, what I'm building and where I'm heading." };
+export const metadata: Metadata = { alternates: { canonical: "/about" }, title: "About", description: "Where I started, what I'm building and where I'm heading." };
 
 export default function AboutPage() {
   return (

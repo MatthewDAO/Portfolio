@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "./ContactForm";
 
-export const metadata: Metadata = { title: "Contact", description: "Hire the agency, collaborate, or just say hi." };
+export const metadata: Metadata = { alternates: { canonical: "/contact" }, title: "Contact", description: "Hire the agency, collaborate, or just say hi." };
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const { topic } = await searchParams;

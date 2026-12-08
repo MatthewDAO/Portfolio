@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 import { EntryCard } from "@/components/EntryCard";
-import { getLogEntries, getVentures, now } from "@/lib/content";
-import { monthLabel } from "@/lib/format";
+import { getLogEntries, getVentures, now, site } from "@/lib/content";
+import { monthLabel, siteUrl } from "@/lib/format";
 
 export default function Home() {
   const entries = getLogEntries().slice(0, 3);
@@ -10,6 +14,18 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-18 pt-6">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: site.name,
+          url: siteUrl(),
+          description: site.description,
+          address: { "@type": "PostalAddress", addressLocality: site.location, addressCountry: "AU" },
+          alumniOf: { "@type": "CollegeOrUniversity", name: "UNSW Sydney" },
+          sameAs: site.socials.map((s) => s.href),
+        }}
+      />
       <section className="grid items-end gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="rise flex flex-col gap-5">
           <p className="m-0 font-mono text-sm text-muted">Sydney · building since 2023</p>
