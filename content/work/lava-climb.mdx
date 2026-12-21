@@ -1,0 +1,55 @@
+---
+title: Lava Climb
+tagline: A Roblox obby I built and shipped in four days with Claude Code, starting with no Roblox experience.
+status: done
+role: Solo developer
+started: "2026-12"
+tools: [Roblox Studio, Luau, Claude Code, Roblox Studio MCP, Git]
+order: 5
+---
+
+## The problem
+
+I wanted to find out whether I could ship a real game on a platform I had never used, with AI as my coding partner, and still trust what came out. Speed was easy. Knowing the game actually worked was the hard part.
+
+## What I built
+
+Between 15 and 18 December 2026 I built and published Lava Climb, a short obstacle course game on Roblox. It's live and public.
+
+- A vertical course of platforms over a lava floor, with three checkpoints and a finish pad
+- Hazards that reset the player, sliding platforms that carry the player, and a spinning bar
+- Eight collectable coins with an on screen counter
+- Saving: each player's stage, coin balance and exactly which coins they have collected persist between sessions
+- A speed coil players can buy with coins, kept across deaths and sessions
+
+## How I worked with AI
+
+- **One phase at a time.** Nine phases: setup, course, lava, checkpoints, moving obstacles, coins, saving, shipping, shop. Each was finished, tested and committed before the next one started.
+- **Plan before code.** For every phase the AI proposed a short plan and a test plan, and I approved or changed it first. Reviewing plans is where I caught a save race condition and a shop price players could never reach.
+- **Labelled tests.** Every test was labelled by how it was checked: played by hand, real game code run through MCP, set by script, or not tested. That made it obvious what had actually been proven.
+- **A living project file.** A CLAUDE.md file held the game spec, naming rules, a progress log and a list of platform quirks. Any change to it was shown to me as a diff first.
+- **I kept the risky steps.** Publishing, pushing to GitHub and changing project rules stayed my decisions. When a tool broke, the AI had to fix the root cause, not work around it.
+- **Handoff docs.** A short handoff doc let me carry the project across chats and between Claude chat and Claude Code without losing context.
+
+## Key technical lessons
+
+- **Server authority.** The server decides anything that matters: coin pickups, purchases, saves. The client only displays results, so players can't cheat by editing their own game.
+- **Concurrency.** Each event handler runs on its own, so one script can't assume another has finished. I used a "data loaded" flag that other scripts wait for, and tested the spawn before load case on purpose with a temporary delay.
+- **Data safety.** Save calls can fail, so they retry with error handling. A failed load is never saved over, which protects real progress. Testing and the live game use separate data stores.
+- **Streaming.** Parts far from a player can load later, so code has to handle objects that arrive after startup. This fixed a bug where collected coins reappeared.
+- **Physics.** Animating a platform doesn't carry the player standing on it. Setting its velocity each frame lets the physics engine do it naturally.
+- **Platform quirks.** Docs and real behaviour don't always match: a client script type that ran twice, a tool event that passes the mouse instead of the character, file sync links that reset when switching place files. Each was confirmed by testing and written down.
+
+## Testing and shipping
+
+- Scripted jump tests gave inconsistent results, so I combined maths with playing the game myself.
+- A test can create a false bug. One script held a stale reference to my character after respawn, which looked like a coin bug until the test was fixed.
+- I forced saves to fail with a debug switch to prove the retry and protection logic worked.
+- I wrote a release checklist (code checks, Studio checks, playtests, content rating) and only ticked items with evidence.
+- I completed Roblox's content rating and published publicly for ages 16+. An all ages release needs more: ID verification, two factor authentication, a subscription or refundable fee, and a review.
+
+## What I'd do differently
+
+- Set up Rojo for file sync from day one, so code moves between my repo and Studio without manual steps.
+- Run bigger games as a Claude Code project, so separate parts can be worked on in parallel.
+- Use the same phased process on my next game, ZombieWave, which has more systems: waves, enemy AI, weapons, progression and a shop.

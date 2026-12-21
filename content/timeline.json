@@ -4,5 +4,6 @@
   { "when": "[Year]", "title": "[Consulting internship]", "detail": "[One line on what I did]", "placeholder": true },
   { "when": "[Year]", "title": "[Started freelance Shopify and Next.js work]", "placeholder": true },
   { "when": "2025", "title": "Graduated from UNSW" },
-  { "when": "[Year]", "title": "[Started Nexus Media]", "placeholder": true }
+  { "when": "[Year]", "title": "[Started Nexus Media]", "placeholder": true },
+  { "when": "Dec 2026", "title": "Shipped Lava Climb, my first Roblox game", "detail": "Built in four days with Claude Code, from no Roblox experience" }
 ]
