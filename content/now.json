@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-21",
   "placeholder": true,
   "focus": [
     { "title": "[Focus one, e.g. first agency clients]", "venture": "nexus-media" },
     { "title": "[Focus two, e.g. Breeva regulatory work]", "venture": "breeva" },
-    { "title": "[Focus three, e.g. what I'm learning]" }
+    { "title": "Building ZombieWave, my next Roblox game", "detail": "Waves, enemy AI, weapons, progression and a shop, using the same phased process as Lava Climb", "venture": "lava-climb" }
   ],
   "learning": ["[Something I'm learning this month]"],
   "notDoing": []

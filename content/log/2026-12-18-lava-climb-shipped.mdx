@@ -1,0 +1,29 @@
+---
+title: I shipped my first Roblox game in four days, with no Roblox experience
+date: "2026-12-18"
+type: launch
+venture: lava-climb
+summary:
+  tried: Built Lava Climb with Claude Code in nine small phases, each with a plan and test plan I approved before any code
+  happened: Published publicly on Roblox after four days (15 to 18 December), with saving, coins and a small shop
+  nextTime: Set up file sync (Rojo) on day one and run bigger games as a Claude Code project
+lesson: AI makes building fast. A strict process is what makes the result trustworthy.
+skills: [ai-dev-process, roblox-luau]
+---
+
+## Context
+
+I had never used Roblox Studio. I wanted to see if I could ship a real, public game with AI as my coding partner, and be able to say what was actually tested.
+
+## What I tried
+
+I split the game into nine phases and refused to start one until the last was finished, tested and committed. For each phase, Claude Code wrote a short plan and a test plan, and I approved or changed it before any code was written. Every test was labelled by how it was checked, from "played by hand" to "not tested".
+
+## What happened
+
+Lava Climb went live and public on 18 December. Reviewing plans caught two problems before they shipped: a save race condition, and a shop price players could never reach. I also hit platform quirks the docs don't mention, and wrote each one into the project file so it wouldn't bite twice.
+
+## What I'd do differently
+
+- **File sync from day one.** Rojo would have saved a lot of manual copying between my repo and Studio.
+- **Parallel work on bigger games.** My next game, ZombieWave, has more systems, so I'll run it as a Claude Code project with the same phased process.

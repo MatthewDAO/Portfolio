@@ -86,5 +86,31 @@
         "slug": "breeva"
       }
     ]
+  },
+  {
+    "id": "ai-dev-process",
+    "name": "AI assisted development with Claude Code",
+    "group": "Build",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "lava-climb"
+      },
+      {
+        "kind": "log",
+        "slug": "2026-12-18-lava-climb-shipped"
+      }
+    ]
+  },
+  {
+    "id": "roblox-luau",
+    "name": "Roblox game development (Luau)",
+    "group": "Build",
+    "evidence": [
+      {
+        "kind": "work",
+        "slug": "lava-climb"
+      }
+    ]
   }
 ]
